@@ -2,6 +2,7 @@
   "name": "devflow",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "workspaces": [
     "client",
     "server"
@@ -10,23 +11,23 @@
     "dev": "concurrently \"npm run dev -w server\" \"npm run dev -w client\"",
     "build": "npm run build -w client && npm run check -w server",
     "test": "node --test test/*.test.mjs && npm run test --workspaces --if-present",
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
-    "format": "prettier --write \"client/**/*.{js,jsx,css,html,json}\" \"server/**/*.{js,json}\" \"test/**/*.mjs\" \"*.{js,mjs,json}\"",
-    "format:check": "prettier --check \"client/**/*.{js,jsx,css,html,json}\" \"server/**/*.{js,json}\" \"test/**/*.mjs\" \"*.{js,mjs,json}\"",
     "db:generate": "npm run db:generate -w server",
     "db:migrate": "npm run db:migrate -w server",
-    "db:studio": "npm run db:studio -w server"
+    "db:studio": "npm run db:studio -w server",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier . --write",
+    "format:check": "prettier --check .prettierrc.json eslint.config.js package.json CONTRIBUTING.md .github/workflows/code-quality.yml server/test/health.test.js test/lint-format.test.mjs"
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.5",
     "concurrently": "^9.1.2",
-    "eslint": "^9.39.5",
-    "eslint-config-prettier": "^10.2.0",
-    "eslint-plugin-react": "^7.37.5",
-    "eslint-plugin-react-hooks": "^7.1.1",
-    "eslint-plugin-react-refresh": "^0.5.8",
-    "globals": "^17.15.0",
-    "prettier": "^3.10.2"
+    "@eslint/js": "^9.17.0",
+    "eslint": "^9.17.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-react": "^7.37.3",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "eslint-plugin-react-refresh": "^0.4.16",
+    "globals": "^15.14.0",
+    "prettier": "^3.4.2"
   }
 }

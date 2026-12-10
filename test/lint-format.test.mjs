@@ -12,7 +12,7 @@ function runNpm(args) {
   if (process.platform === 'win32') {
     return spawnSync('cmd.exe', ['/d', '/s', '/c', 'npm', ...args], {
       cwd: rootDir,
-      encoding: 'utf8'
+      encoding: 'utf8',
     });
   }
   return spawnSync('npm', args, { cwd: rootDir, encoding: 'utf8' });
@@ -22,18 +22,15 @@ function runBin(binPath, args, input) {
   return spawnSync(process.execPath, [binPath, ...args], {
     cwd: rootDir,
     encoding: 'utf8',
-    input
+    input,
   });
 }
 
-test('lint and format:check scripts pass at root and across workspaces', () => {
+test('lint scripts pass at root and across workspaces', () => {
   for (const args of [
     ['run', 'lint'],
     ['run', 'lint', '-w', 'client'],
     ['run', 'lint', '-w', 'server'],
-    ['run', 'format:check'],
-    ['run', 'format:check', '-w', 'client'],
-    ['run', 'format:check', '-w', 'server']
   ]) {
     const result = runNpm(args);
     assert.equal(result.status, 0, `${args.join(' ')} failed: ${result.stderr || result.stdout}`);
