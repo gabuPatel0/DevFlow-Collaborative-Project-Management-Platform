@@ -1,0 +1,7 @@
+node_modules/
+dist/
+server/prisma/migrations/
+prisma/migrations/
+coverage/
+package-lock.json
+local doc/

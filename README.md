@@ -18,6 +18,12 @@ Node.js 20+, npm 10+, Docker Desktop (recommended).
 4. Generate Prisma client and migrate: `npm run db:generate && npm run db:migrate`.
 5. Start both apps: `npm run dev`.
 
+## Code quality & checks
+- Lint all workspaces: `npm run lint` (auto-fix: `npm run lint:fix`)
+- Check formatting: `npm run format:check` (auto-format: `npm run format`)
+- Workspace-specific checks: `npm run lint -w client`, `npm run lint -w server`, `npm run format:check -w client`, `npm run format:check -w server`
+- Run tests: `npm test`
+
 Frontend: http://localhost:5173  
 API base for new routes: http://localhost:5000/api/v1  
 Health: http://localhost:5000/api/v1/health (legacy alias: /api/health)
